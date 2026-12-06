@@ -15,13 +15,16 @@ class MainActivity : AppCompatActivity() {
 
         val btnIrAdmin = findViewById<MaterialButton>(R.id.btnIrAdmin)
         val btnActivarServicio = findViewById<MaterialButton>(R.id.btnActivarServicio)
+        val btnModoNino = findViewById<MaterialButton>(R.id.btnModoNino)
 
-        // Ir al Login para pedir contraseña
         btnIrAdmin.setOnClickListener {
             startActivity(Intent(this, LoginActivity::class.java))
         }
 
-        // Permiso Guiado de Accesibilidad
+        btnModoNino.setOnClickListener {
+            startActivity(Intent(this, ChildActivity::class.java))
+        }
+
         btnActivarServicio.setOnClickListener {
             if (isAccessibilityServiceEnabled()) {
                 Toast.makeText(this, "El servicio ya está activo", Toast.LENGTH_SHORT).show()
@@ -33,11 +36,10 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // Función para comprobar si el servicio está encendido
     private fun isAccessibilityServiceEnabled(): Boolean {
         val service = "${packageName}/${AppControlService::class.java.canonicalName}"
         val enabledServices = Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
-            ?: return false // Si no hay servicios, retorna falso
+            ?: return false
 
         val splitter = TextUtils.SimpleStringSplitter(':')
         splitter.setString(enabledServices)
