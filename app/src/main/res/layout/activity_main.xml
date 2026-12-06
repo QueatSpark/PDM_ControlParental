@@ -1,21 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
-    tools:context=".MainActivity">
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="32dp"
+    android:background="#F5F7FA">
 
-    <Button
-        android:id="@+id/btnIrAdmin"
+    <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Abrir Modo Padre"
-        android:textColor="#000000"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:text="Control Parental"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:textColor="#333333"
+        android:layout_marginBottom="8dp"/>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="My First Smartphone"
+        android:textSize="18sp"
+        android:textColor="#4CAF50"
+        android:layout_marginBottom="48dp"/>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnActivarServicio"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="1. Activar Protección"
+        android:textSize="16sp"
+        android:layout_marginBottom="16dp"
+        app:cornerRadius="12dp"
+        app:backgroundTint="#2196F3"/>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnIrAdmin"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="2. Modo Administrador"
+        android:textSize="16sp"
+        app:cornerRadius="12dp"
+        app:backgroundTint="#4CAF50"/>
+
+</LinearLayout>

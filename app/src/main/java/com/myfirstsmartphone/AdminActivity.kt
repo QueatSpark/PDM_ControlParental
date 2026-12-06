@@ -1,13 +1,13 @@
 package com.myfirstsmartphone
 
-import WhitelistManager
 import android.os.Bundle
-import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.button.MaterialButton
 import com.myfirstsmartphone.adapter.AppAdapter
-import getInstalledApps
+import kotlinx.coroutines.launch
 
 class AdminActivity : AppCompatActivity() {
 
@@ -19,24 +19,24 @@ class AdminActivity : AppCompatActivity() {
         setContentView(R.layout.activity_admin)
 
         whitelistManager = WhitelistManager(this)
-        val currentWhitelist = whitelistManager.getWhitelist()
 
-        // Obtenemos la lista de apps
-        val apps = getInstalledApps(this)
+        // Usamos lifecycleScope para leer DataStore sin bloquear la pantalla
+        lifecycleScope.launch {
+            val apps = getInstalledApps(this@AdminActivity)
+            val currentWhitelist = whitelistManager.getWhitelist()
 
-        // Inicializamos el adaptador
-        adapter = AppAdapter(apps, currentWhitelist)
+            adapter = AppAdapter(apps, currentWhitelist)
 
-        // Configuramos el RecyclerView
-        val recyclerView = findViewById<RecyclerView>(R.id.recyclerViewApps)
-        recyclerView.layoutManager = LinearLayoutManager(this)
-        recyclerView.adapter = adapter
+            val recyclerView = findViewById<RecyclerView>(R.id.recyclerViewApps)
+            recyclerView.layoutManager = LinearLayoutManager(this@AdminActivity)
+            recyclerView.adapter = adapter
 
-        // Configuramos el botón de guardar
-        findViewById<Button>(R.id.btnSaveWhitelist).setOnClickListener {
-            val selected = adapter.getSelectedPackages()
-            whitelistManager.saveWhitelist(selected)
-            finish() // Cierra la pantalla al guardar
+            findViewById<MaterialButton>(R.id.btnSaveWhitelist).setOnClickListener {
+                lifecycleScope.launch {
+                    whitelistManager.saveWhitelist(adapter.getSelectedPackages())
+                    finish()
+                }
+            }
         }
     }
 }

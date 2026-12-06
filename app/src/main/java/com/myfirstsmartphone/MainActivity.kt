@@ -2,22 +2,51 @@ package com.myfirstsmartphone
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
+import android.provider.Settings
+import android.text.TextUtils
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.button.MaterialButton
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // 1. Buscamos el botón que creamos en el layout (por su ID)
-        val boton = findViewById<Button>(R.id.btnIrAdmin)
+        val btnIrAdmin = findViewById<MaterialButton>(R.id.btnIrAdmin)
+        val btnActivarServicio = findViewById<MaterialButton>(R.id.btnActivarServicio)
 
-        // 2. Le decimos qué hacer cuando el usuario lo presione
-        boton.setOnClickListener {
-            // Creamos la "intención" de ir de esta pantalla a AdminActivity
-            val intent = Intent(this, AdminActivity::class.java)
-            startActivity(intent)
+        // Ir al Login para pedir contraseña
+        btnIrAdmin.setOnClickListener {
+            startActivity(Intent(this, LoginActivity::class.java))
         }
+
+        // Permiso Guiado de Accesibilidad
+        btnActivarServicio.setOnClickListener {
+            if (isAccessibilityServiceEnabled()) {
+                Toast.makeText(this, "El servicio ya está activo", Toast.LENGTH_SHORT).show()
+            } else {
+                val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+                startActivity(intent)
+                Toast.makeText(this, "Busca 'My First Smartphone' y actívalo", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    // Función para comprobar si el servicio está encendido
+    private fun isAccessibilityServiceEnabled(): Boolean {
+        val service = "${packageName}/${AppControlService::class.java.canonicalName}"
+        val enabledServices = Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
+            ?: return false // Si no hay servicios, retorna falso
+
+        val splitter = TextUtils.SimpleStringSplitter(':')
+        splitter.setString(enabledServices)
+
+        while (splitter.hasNext()) {
+            if (splitter.next().equals(service, ignoreCase = true)) {
+                return true
+            }
+        }
+        return false
     }
 }
